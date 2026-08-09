@@ -1,0 +1,98 @@
+﻿<Window x:Class="FXLUIs.fxlWPF.fxlPVVC"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FXLUIs.fxlWPF"
+        mc:Ignorable="d"
+        Title="Formulas to Values" Height="200" Width="400" ResizeMode="NoResize" >
+    <Grid >
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="1,1" StartPoint="0,0">
+                <GradientStop Color="#FF96FD96" Offset="0"/>
+                <GradientStop Color="White" Offset="0.5"/>
+                <GradientStop Color="#FF96FD96" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <TextBlock
+            Margin="10,5"
+            FontFamily="Calibri"
+            FontSize="14"
+            Text="Select the range to convert formulas to values:"
+            Foreground="Green"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"/>
+        <TextBox
+            x:Name="txtWorkingRange"
+            Height="25"
+            Margin="10,20"
+            VerticalContentAlignment ="Center"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Top"
+            TextWrapping="NoWrap"
+            AcceptsReturn="False"
+            BorderBrush="LimeGreen"
+            Background="GhostWhite"
+            Foreground="#FF00972A"
+            TextChanged="txtWorkingRange_TextChanged"
+            MouseDoubleClick="RangeSelection"/>
+        <TextBlock
+            x:Name="txtStatus"
+            Width="250"
+            Height="93"
+            Margin="10,50,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            TextWrapping="Wrap"
+            Foreground="#FF00972A"/>
+        <Button
+            x:Name="btnSelectRange"
+            Content="Select Range"
+            Width="100"
+            Height="28"
+            Margin="0,49,10,0"            
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            BorderBrush="LimeGreen"
+            Background="#FFD9FFD3"
+            Foreground="#FF00972A"
+            Click="RangeSelection"/>
+        <Button
+            x:Name="btnOK"
+            Content="OK"
+            IsDefault="True"
+            IsEnabled="False"
+            Width="100"
+            Height="28"
+            Margin="0,80,10,0"            
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            BorderBrush="LimeGreen"
+            Background="#FFD9FFD3"
+            Foreground="#FF00972A"
+            Click="btnOK_Click"/>
+        <Button
+            x:Name="btnCancel"
+            Content="Cancel"
+            Width="100"
+            Height="28"
+            Margin="0,111,10,0"            
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            BorderBrush="LimeGreen"
+            Background="#FFD9FFD3"
+            Foreground="#FF00972A"
+            RenderTransformOrigin="0.5,0.5"
+            IsCancel="True"
+            Click="btnCancel_Click">
+        </Button>
+        <TextBlock
+            Margin="10,5"
+            FontFamily="Calibri"
+            FontSize="12"
+            Text="Add-In by Faraz Ahmed Qureshi"
+            Foreground="Green"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"/>
+    </Grid>
+</Window>

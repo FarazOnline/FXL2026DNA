@@ -1,0 +1,9 @@
+﻿Symbol	Description	Unicode Code Point	XML Reference
+►	Right Arrow	U+25BA	&#x25BA;
+◄	Left Arrow	U+25C4	&#x25C4;
+▲	Up Arrow	U+25B2	&#x25B2;
+▼	Down Arrow	U+25BC	&#x25BC;
+▶	Play Arrow	U+25B6	&#x25B6;
+◀	Rewind Arrow	U+25C0	&#x25C0;
+△	White Up-Pointing Triangle	U+25B3	&#x25B3;
+▽	White Down-Pointing Triangle	U+25BD	&#x25BD;

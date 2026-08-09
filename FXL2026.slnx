@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="fxlMajorNotes/fxlMajorNotes.shproj" />
+  <Project Path="FXLUIs/FXLUIs.csproj" />
+</Solution>

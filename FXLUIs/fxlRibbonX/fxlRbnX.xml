@@ -1,0 +1,351 @@
+﻿<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
+	<ribbon>
+		<tabs>
+			<tab
+				id="fxlRbnXTab"
+				label="Faraz (2026)"
+				insertAfterMso="TabHome"
+				>
+				<group
+					id="grpGeneral"
+					label="General"
+					>
+					<button
+						id="btnF2V"
+						label="F2V"
+						screentip="Formulas ▶ Values"
+						supertip="Converting the Formulas to Visible Cells' Values considering Original or after applying any formula, easily.&#13;&#10;&#13;&#10;(Avoid selecting additional cells)"
+						onAction="fxlWpfPVVC"
+						/>
+					<button
+						id="btnCW"
+						label="C=W?"
+						screentip="Comparing Wizard"
+						supertip="Comparing TWO different ranges of cells."
+						onAction="fxlWpfCWiz"
+						/>
+					<button
+						id="btnPnC"
+						label="PnC"
+						screentip="Permutations &amp;&amp; Combinations"
+						supertip="Generating Permutations &amp; Combinations of desired size(s) of set(s) of data."
+						onAction="fxlWpfPnC"
+						/>
+					<separator id="sepGenA"/>
+					<menu
+						id="ddmTnC"
+						label="TnCs"
+						screentip="Tables &amp;&amp; Columns Interpose">
+						<button
+							id="btnC2T"
+							label="C2T"
+							screentip="Columns ▶ Table"
+							supertip="Convert Columns to Table.&#13;&#10;&#13;&#10;(Provided, appropriate delimiter cells exist between the ranges to be broken)&#13;&#10;&#13;&#10;(Wildcards may also be used)"
+							onAction="fxlWpfC2T"
+							/>
+						<button
+							id="btnT2C"
+							label="T2C"
+							screentip="Table ▶ Columns"
+							supertip="Convert a Table to specific number of Columns."
+							onAction="fxlWpfT2C"
+							/>
+					</menu>
+					<button
+						id="btnBlankMrg"
+						label="Merger"
+						screentip="Merge Headers"
+						supertip="Merge values of header cells of Columns / Rows over blank cells."
+						onAction="fxlCtrlMrg"
+						/>
+				</group>
+				<group 
+					id="grpFiles"
+					label="Files"
+					>
+					<button
+						id="btnFFFI"
+						label="FFFI"
+						screentip="Fetch Files' &amp;&amp; Folders' Info"
+						supertip="Fetch Requisite Properties of Files &amp; Folders."
+						onAction="fxlWpfFFI"
+						/>
+					<button
+						id="btnUFFI"
+						label="UFFI"
+						screentip="Update Files &amp;&amp; Folders' Information"
+						supertip="Files' &amp; Folders' Information Updating Assistant"
+						onAction="fxlWpfFFU"
+						/>
+				</group>
+				<group
+					id="grpWW"
+					label="Worksheets / Workbook"
+					>
+					<button
+						id="btnWpfWWI"
+						label="WWI"
+						screentip="Workbook(s) &amp;&amp; Worksheet(s) Information"
+						supertip="Find general info pertaining to current set of Workbook(s) and WorkSheet(s)."
+						onAction="fxlWpfWWI"
+						/>
+					<button
+						id="btnWSN"
+						label="WSN"
+						screentip="Work With Worksheet(s)' Names"
+						supertip="Fetch &amp; edit name(s) of all / specific worksheet(s)."
+						onAction="fxlWpfWSN"
+						/>
+					<menu
+						id="ddmLock"
+						label="Locker"
+						supertip="Lock / unlock Workbook(s) / Worksheet(s) with your password.">
+						<button
+							id="btnCDP"
+							label="Change Default Password"
+							supertip="Set / Change the default password known only 2 you"
+							onAction="fxlWpfCDP"
+							/>
+						<button
+							id="btnCDS"
+							label="Change Default Settings"
+							supertip="Set / Change the default settings of features to lock"
+							onAction="fxlWpfCDS"
+							/>
+						<button
+							id="btnLock"
+							label="(Un)Lock Book / Sheet"
+							screentip="Lock Worksheet(s) and / or Workbook(s)"
+							supertip="Lock the current sheet or workbook using the password known only 2 you."
+							onAction="fxlLockSht"
+							/>
+					</menu>
+					<separator id="sepWWA"/>
+					<button
+						id="btnS2V"
+						label="S2V"
+						screentip="Sheet(s) ▶ Values"
+						supertip="Converts the formulas of the Selected Sheet(s) to values."
+						onAction="fxlWpfS2V"
+						/>
+					<button
+						id="btnVNWW"
+						label="V2NWW"
+						screentip="Values ▶ New Workbook(s) / Worksheet(s)"
+						supertip="Copy the Requisite Sheet(s) to New Workbook with / without (Specific Links) Formulas Removed."
+						onAction="fxlWpfVNWW"
+						/>
+					<menu
+						id="ddmSort"
+						label="Sort"
+						screentip="Sorting Worksheets"
+						supertip="Sort the sheets of the current workbook in a specific order."
+						>
+						<button
+							id="btnSortName"
+							label="Sort By Name"
+							supertip="Sort the sheets of the current workbook in alphabetical order."
+							onAction="fxlSortByName"
+							/>
+						<button
+							id="btnSortColor"
+							label="Sort By Color"
+							supertip="Sort the sheets of the current workbook by their color."
+							onAction="fxlSortByColor"
+							/>
+						<button
+							id="btnSortList"
+							label="Sort By List"
+							supertip="Sort the sheets of the current workbook by a custom list."
+							onAction="fxlSortByList"
+							/>
+					</menu>
+					<separator id="sepWWB"/>
+					<menu
+						id="ddmMrg"
+						label="Merging"
+						screentip="Merging Worksheets"
+						supertip="Consolidating worksheets into one or sets.&#13;&#10;&#13;&#10;(Provided the same are present in a similar format)"
+						>
+						<button
+							id="btnMrgAll"
+							label="Merge All"
+							onAction="fxlCtrlShtMrgAll"
+							/>
+						<button
+							id="btnMrgSelect"
+							label="Merge Selected"
+							onAction="fxlCtrlShtMrgSlct"
+							/>
+						<button
+							id="btnMrgList"
+							label="Merge By List/Index"
+							onAction="fxlCtrlShtMrgLst"
+							/>
+					</menu>
+					<menu
+						id="ddmParse"
+						label="Parsing"
+						>
+						<button
+							id="btnFilterParse"
+							label="Filter Parsing"
+							supertip="Breaking data table on the basis of a column, so as to parse the same pertaining to each unique entry on different sheets."
+							onAction="fxlWpfDataParsing"
+							/>
+						<button
+							id="btnColumnParse"
+							label="Column Parsing"
+							supertip="Breaking data table so as to parse the same with different columns on different sheets."
+							onAction="fxlWpfColParsing"
+							/>
+						<button
+							id="btnSheetParse"
+							label="Sheet Parsing"
+							supertip="Breaking a complete workbook's sheets into different files. Remember to place the names for each file on cells with the same address/location on every sheet. Otherwise sheet names shall be considered as file names for every new file."
+							onAction="fxlWpfShParsing"
+							/>
+						<button
+							id="btnConditionalParse"
+							label="Conditional Parsing"
+							supertip="Breaking a complete workbook's sheets into different files. Remember to place the names for each file on cells with the same address/location on every sheet. Otherwise sheet names shall be considered as file names for every new file."
+							onAction="fxlWpfCondParsing"
+							/>
+					</menu>
+				</group>
+				<group
+					id="grpSelect"
+					label="Select Special"
+					>
+					<button
+						id="btnSelect"
+						label="Format Based"
+						onAction="fxlWpfFormatSelection"
+						/>
+					<menu
+						id="ddmNth"
+						label="Nth"
+						screentip="Select nth Row / Column / Cell"
+						supertip="Select the nth Row / Column / Cell of the current selection in non-contiguous manner."
+						>
+						<button
+							id="btnNthRow"
+							label="nth Row"
+							onAction="fxlNRow"
+							/>
+						<button
+							id="btnNthColumn"
+							label="nth Column"
+							onAction="fxlNCol"
+							/>
+						<button
+							id="btnNthCell"
+							label="nth Cell"
+							onAction="fxlNCell"
+							/>
+					</menu>
+				</group>
+				<group
+					id="grpOther"
+					label="Other Features"
+					>
+					<button
+						id="btnN2W"
+						label="No. ▶ Words"
+						supertip="Convert the numbers to words in the current selection."
+						onAction="fxlCtrlNum2Wrd"
+						/>
+					<button
+						id="btnFooter"
+						label="Footer Path"
+						supertip="Add the complete address of the file + current sheet in the footer for future reference."
+						onAction="fxlCtrlRefAdd"
+						/>
+					<menu
+						id="ddmSorter"
+						label="Data Sorts"
+						>
+						<button
+							id="btnSortALL"
+							label="Special Sort All"
+							screentip="Special Sort All"
+							supertip="Sort ALL elements of different columns' similar data on the same rows / columns."
+							onAction="fxlWpfSPSRTA"
+							/>
+						<button
+							id="btnSortUnique"
+							label="Special Sort Unique"
+							screentip="Special Sort Unique"
+							supertip="Sort UNIQUE elements of different columns' similar data on the same rows / columns."
+							onAction="fxlWpfSPSRTU"
+							/>
+					</menu>
+					<separator id="sepOtherA"/>
+					<button
+						id="btnBorderClr"
+						label="CBC"
+						supertip="Change Border Color"
+						onAction="fxlWpfCtrlBrdrClr"
+						/>
+					<button
+						id="btnRefChg"
+						label="Ref Chg"
+						screentip="Reference Changer"
+						supertip="Interchange Absolute + Relative + Partial References."
+						onAction="fxlWpfRefChg"
+						/>
+					<button
+						id="btnF4Fs"
+						label="F4Fs"
+						screentip="Formulas For Formulas"
+						supertip="Apply Formulas to Formulas, on same or different range."
+						onAction="fxlWpfF4Fs"
+						/>
+					<separator id="sepOtherB"/>
+					<button
+						id="btnComments"
+						label="Comments"
+						screentip="Comments Working"
+						supertip="Additional workings with comments."
+						onAction="fxlWpfCmtWork"
+						/>
+					<button
+						id="btnOld2New"
+						label="Old 2 New"
+						supertip="Apply Operations of Multiple Cells On A Single Cell."
+						onAction="fxlWpfOld2New"
+						/>
+					<button
+						id="btnTrimmer"
+						label="Trimmer"
+						supertip="Remove or Replace Additional / Unnecessary Spaces or Text."
+						onAction="fxlWpfTrimmer"
+						/>
+				</group>
+				<!--<group id ="grpData" label="Data">
+					<separator id="sepOtherC"/>
+					<button id="customButton" label="MthOp" onAction="MthOp" supertip="Mathematical Operations."/>
+					<button id="btnDirection8" label="Direction" onAction="Direction" supertip="Toggle Display Direction."/>
+					<separator id="sepOtherD"/>
+					<menu id="MyDropdownMenu1-6" label="Merge Data">
+						<button id="customButton1-6-1" label="Horizontally" onAction="MCV" supertip="Merge values of all the cells of (a) row(s)."/>
+						<button id="customButton1-6-2" label="Vertically" onAction="MRH" supertip="Merge values of all the cells of (a) column(s)."/>
+					</menu>
+					<separator id="MySeparator1A"/>
+					<button id="customButton1-8" label="Format Partial" onAction="FntPieceSt" screentip="CHK" supertip="Format SPECIFIC piece of text in a range."/>
+					<button id="customButton7-3" label="MltiLkpWiz" onAction="MLTLKR" supertip="MultiLookUp Wizard."/>
+					<menu id="MyDropdownMenu1-9" label="Insert...">
+						<button id="customButton1-9" label="Insert Rows" onAction="InsRows" supertip="Insert specific number of rows after every entry in the Current Selection."/>
+						<button id="customButton1-9A" label="Insert Columns" onAction="InsCols" supertip="Insert specific number of rows after every entry in the Current Selection."/>
+					</menu>
+					<button
+						id="btnNCS3"
+						label="NCS"
+						supertip="Non-Contiguous Selection."
+						onAction="NCRS"
+						/>
+				</group>-->
+			</tab>
+		</tabs>
+	</ribbon>
+</customUI>

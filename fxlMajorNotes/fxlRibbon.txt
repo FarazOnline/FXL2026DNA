@@ -1,0 +1,99 @@
+﻿<!--  Faraz Tools - An EXCEL 2010 addin designed by Faraz Ahmed Qureshi - +923009270563  -->
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
+<ribbon>
+<tabs>
+<tab id="FarazTab" label="Faraz (2012)" insertAfterMso="TabHome">
+<group id="customGroup1" label="General">
+<button id="A_1" label="F2V" onAction="PVVC" screentip="Formulas 2 Values" supertip="Converting the Formulas of visible cells to Values. Avoid selecting additional cells."/>
+<button id="A_2" label="C=W?" onAction="CWiz" screentip="Comparing Wizard" supertip="Comparing TWO different ranges of cells."/>
+<button id="A_3" label="PnC" onAction="PnC" screentip="Permutations and Combinations" supertip="Generating Permutations & Combinations of desired sizes of sets of data."/>
+<separator id="MySeparatorA"/>
+<menu id="A_4" label="TnCs" screentip="Tables and Columns Interpose">
+<button id="A_4_1" label="C2T" onAction="ColToTbl" screentip="Columns 2 Table" supertip="Convert Columns to Table. Provided, appropriate delimiter cells exist between the ranges to be broken. Wildcards may also be used."/>
+<button id="A_4_2" label="T2C" onAction="TblToCol" screentip="Table 2 Columns" supertip="Convert Table to specific number of Columns."/>
+</menu>
+<menu id="A_5" label="CM" screentip="Cells' Headings' Merger">
+<button id="A_5_1" label="Horizontal" onAction="HM" screentip="Horizontal Cells' Merger" supertip="Merge Row Headings of Columns."/>
+<button id="A_5_2" label="Vertical" onAction="VM" screentip="Vertical Cells' Merger" supertip="Merge Column Headings of Rows."/>
+</menu>
+<button id="A_6" label="C_I" onAction="CLRINDICES" screentip="Color Indices" supertip="Fetch Indices of Standard 56 Colors."/>
+<separator id="MySeparatorB"/>
+<menu id="MyDropdownMenu1-5B" label="Files">
+<button id="A_7" label="GFN" onAction="GetFFNames" screentip="Get File & Folder Names" supertip="Fetch Names & Details of Files & Folders."/>
+<button id="A_7B" label="Renamer" onAction="ReNamer" screentip="Rename File & Folder Names" supertip="Files'/Folders' Names converter."/>
+</menu>
+<menu id="MyDropdownMenu1-6" label="Merge Data">
+<button id="customButton1-6-1" label="Horizontally" onAction="MCV" supertip="Merge values of all the cells of (a) row(s)."/>
+<button id="customButton1-6-2" label="Vertically" onAction="MRH" supertip="Merge values of all the cells of (a) column(s)."/>
+</menu>
+<separator id="MySeparator1A"/>
+<button id="customButton1-8" label="Format Partial" onAction="FntPieceSt" screentip="CHK" supertip="Format SPECIFIC piece of text in a range."/>
+<menu id="MyDropdownMenu1-9" label="Insert...">
+<button id="customButton1-9" label="Insert Rows" onAction="InsRows" supertip="Insert specific number of rows after every entry in the Current Selection."/>
+<button id="customButton1-9A" label="Insert Columns" onAction="InsCols" supertip="Insert specific number of rows after every entry in the Current Selection."/>
+</menu>
+</group>
+<group id="customGroup2" label="Worksheets/Workbook">
+<button id="customButton2-1" label="Rename Sheets" onAction="RenameSheet" supertip="Find/Replace text in Sheet Names."/>
+<button id="customButton2-1-2" label="Name From Cell" onAction="ShCl" supertip="Change name(s) of selected sheet(s) to the Cell Values on each."/>
+<menu id="MyDropdownMenu22" label="Locker">
+<button id="customButton2-2" label="Change Default Password" onAction="PassChg" supertip="Set/Chg the default password known only 2 u."/>
+<button id="customButton2-2B" label="Lock Sheet" onAction="LockSht" supertip="Lock the current sheet to the password known only 2 u."/>
+</menu>
+<separator id="MySeparator2A"/>
+<button id="customButton2-3" label="Count Sheets" onAction="CntSht"/>
+<button id="customButton2-3A" label="Sheets 2 Values" onAction="PstSpcl" supertip="Converts the formulas of the Selected Sheet(s) to values."/>
+<button id="customButton2-3AA" label="Values 2 New" onAction="PstSpcl2" supertip="Copy the Selected Sheet(s) to New Workbook with Formulas Removed."/>
+<separator id="MySeparator2"/>
+<menu id="MyDropdownMenu2-1" label="Sorting">
+<button id="customButton2-4" label="Sort By Name" onAction="SortTheSheets"/>
+<button id="customButton2-5" label="Sort By Color" onAction="SortSheetByColor"/>
+<button id="customButton2-6" label="Sort By List" onAction="SortWSByList"/>
+</menu>
+<menu id="MyDropdownMenu2-2" label="Merging" supertip="Make sure all the sheets have a similar format.">
+<button id="customButton2-7" label="Merge All" onAction="ShtMrgAll" supertip="Make sure all the sheets have a similar format."/>
+<button id="customButton2-8" label="Merge Selected" onAction="ShtMrgSlct" supertip="Make sure all the sheets have a similar format."/>
+<button id="customButton2-9" label="Merge By List/Index" onAction="ShtMrgLst" supertip="Make sure all the sheets have a similar format."/>
+</menu>
+<menu id="MyDropdownMenu2-3" label="Parsing">
+<button id="customButton2-10" label="Filter Parsing" onAction="DataParsing" supertip="Breaking data table on the basis of a column, so as to parse the same pertaining to each unique entry on different sheets."/>
+<button id="customButton2-11" label="Column Parsing" onAction="ColParsing" supertip="Breaking data table so as to parse the same with different columns on different sheets."/>
+<button id="customButton2-12" label="Sheet Parsing" onAction="SvCl" supertip="Breaking a complete workbook's sheets into different files. Remember to place the names for each file on cells with the same address/location on every sheet. Otherwise sheet names shall be considered as file names for every new file."/>
+</menu>
+</group>
+<group id="customGroup3" label="Select Special">
+<button id="customButton3-1" label="Font Style" onAction="SlctSpcl"/>
+<button id="customButton3-2" label="Cell Color" onAction="SlctClrCel"/>
+<button id="customButton3-3" label="Font Color" onAction="SlctClrFnt"/>
+<separator id="MySeparator3"/>
+<menu id="MyDropdownMenu3-4" label="Nth">
+<button id="customButton3-4" label="nth Row" onAction="NRow"/>
+<button id="customButton3-5" label="nth Column" onAction="NCol"/>
+</menu>
+<button id="customButton3-6" label="Records" onAction="recs" supertip="Extract special records to new book."/>
+<button id="customButton3-7" label="NCS" onAction="NCRS" supertip="Non-Contiguous Selection."/>
+</group>
+<group id="customMenus4" label="Other Features">
+<button id="customButton4-1" label="Footer Path" onAction="RefAdd" supertip="Add the complete address of the file + current sheet in the footer for future reference."/>
+<button id="customButton4-2" label="Figure In Words" onAction="Num2Wrd"/>
+<button id="customButton4-3-2" label="Border Color" onAction="BrdrClr"/>
+<separator id="MySeparator5"/>
+<button id="customButton5-1" label="Magic Merger" onAction="MM"/>
+<button id="customButton5-2" label="Special Sort-1" onAction="SS" supertip="Sort ALL elements of different columns' similar data on the same rows."/>
+<button id="customButton5-3" label="Special Sort-2" onAction="SPSRT" supertip="Sort UNIQUE elements of different columns' similar data on the same rows."/>
+<separator id="MySeparator6"/>
+<button id="customButton6-1" label="RefChanger" onAction="Change_Refs" supertip="Interchange Absolute + Relative + Partials References."/>
+<button id="customButton6-2" label="Direction" onAction="Direction" supertip="Toggle Display Direction."/>
+<button id="customButton6-3" label="Trimmer" onAction="Trimmer" supertip="Remove or Replace Additional/Unnecessary Spaces or Text."/>
+<separator id="MySeparator7"/>
+<button id="customButton7-1" label="Comments" onAction="CommentWorking" supertip="Additional Workings With Comments."/>
+<button id="customButton7-2" label="Old 2 New" onAction="O2N" supertip="Mathematical Operations of Multiple Cells On A Single Cell."/>
+<button id="customButton7-3" label="MltiLkpWiz" onAction="MLTLKR" supertip="MultiLookUp Wizard."/>
+<separator id="MySeparator8"/>
+<button id="customButton8-1" label="F4F" onAction="F4F" supertip="Formulas For Formulas."/>
+<button id="customButton8-2" label="MthOp" onAction="MthOp" supertip="Mathematical Operations."/>
+</group>
+</tab>
+</tabs>
+</ribbon>
+</customUI>
