@@ -1,9 +1,13 @@
-﻿using System.IO;
-using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
-using ExcelDna.Integration.CustomUI;
+﻿using System;
+using System.IO;
 using FXLUIs.fxlWPF;
+using System.Windows;
+using System.Reflection;
+//using System.Windows.Forms;
+using ExcelDna.Integration;
+using System.Windows.Interop;
+using ExcelDna.Integration.CustomUI;
+using System.Runtime.InteropServices;
 
 namespace FXLUIs
 {
@@ -12,7 +16,6 @@ namespace FXLUIs
     {
         public override string GetCustomUI(string RibbonID)
         {
-            // Note: Embedded resource path format: "DefaultNamespace.Folder.Filename.xml"
             string RbnSrc = "FXLUIs.fxlRibbonX.fxlRbnX.xml";
 
             Assembly assembly = Assembly.GetExecutingAssembly();
@@ -30,16 +33,9 @@ namespace FXLUIs
             }
         }
 
-        // This matches the onAction attribute in your XML
-        //public void rbnEventFMDI(IRibbonControl control)
-        //{
-        //    // Your metadata logic goes here
-        //    MessageBox.Show("Get MetaData action triggered successfully!");
-        //}
-
-        public void fxlWpfPVVC(IRibbonControl control)
+        public void fxlWpfF2V(IRibbonControl control)
         {
-            fxlWindowManager.ShowPVVCWindow();
+            fxlWinManager.Show();
         }
 
         public void fxlWpfCWiz(IRibbonControl control)

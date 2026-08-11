@@ -7,10 +7,22 @@
 		<UseWindowsForms>true</UseWindowsForms>
 	</PropertyGroup>
 	<ItemGroup>
+	  <Compile Remove="fxlTests\fxlPVVC.xaml.cs" />
+	  <Compile Remove="fxlTests\fxlTest.xaml.cs" />
+	  <Compile Remove="fxlTests\fxlWindowManager.cs" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Page Remove="fxlTests\fxlPVVC.xaml" />
+	  <Page Remove="fxlTests\fxlTest.xaml" />
+	</ItemGroup>
+	<ItemGroup>
 		<EmbeddedResource Include="fxlRibbonX\fxlRbnX.xml" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="ExcelDna.AddIn" Version="1.9.0" />
 		<PackageReference Include="ExcelDna.Interop" Version="16.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="fxlTests\" />
 	</ItemGroup>
 </Project>

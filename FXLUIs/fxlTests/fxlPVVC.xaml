@@ -86,6 +86,16 @@
             IsCancel="True"
             Click="btnCancel_Click">
         </Button>
+        <CheckBox
+            x:Name="chkShowStatus"
+            Content="Work on Visible Cells"
+            Margin="10,5"
+            HorizontalAlignment="Left"
+            FontFamily="Calibri"
+            FontSize="12"
+            VerticalAlignment="Bottom"
+            Foreground="Green"
+            IsChecked="True"/>
         <TextBlock
             Margin="10,5"
             FontFamily="Calibri"

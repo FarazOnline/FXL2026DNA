@@ -1,14 +1,16 @@
-﻿using System.Windows;
+﻿using ExcelDna.Integration;
+using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Controls;
-using ExcelDna.Integration;
-using MSOIXL = Microsoft.Office.Interop.Excel;
+using Excel = Microsoft.Office.Interop.Excel;
 
 namespace FXLUIs.fxlWPF
 {
     public partial class fxlPVVC : Window
     {
+        Excel.Application app = (Excel.Application)ExcelDnaUtil.Application;
         dynamic FXL = ExcelDnaUtil.Application;
-        MSOIXL.Range R2WU;
+        Excel.Range R2WU;
 
         public fxlPVVC()
         {
@@ -27,7 +29,7 @@ namespace FXLUIs.fxlWPF
             {
                 var selectedRange = FXL.Range(FXL.Selection.Address);
                 MessageBox.Show(selectedRange.Address);
-                selectedRange = FXL.Selection.SpecialCells(MSOIXL.XlCellType.xlCellTypeVisible);
+                selectedRange = FXL.Selection.SpecialCells(Excel.XlCellType.xlCellTypeVisible);
                 MessageBox.Show(selectedRange.Address);
             }
             catch { }
@@ -65,11 +67,33 @@ namespace FXLUIs.fxlWPF
         {
             try
             {
-                txtStatus.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Green);
                 R2WU = FXL.Range(txtWorkingRange.Text);
-                txtStatus.Text = "Range to work with contains:\n- Total Areas: " + R2WU.Areas.Count + "\n- Total Cells: " + R2WU.Cells.Count + "\n- Total Visible Cells: " + R2WU.SpecialCells(MSOIXL.XlCellType.xlCellTypeVisible).Count;
-                if (R2WU == null) { this.btnOK.IsEnabled = false; } else { this.btnOK.IsEnabled = true; }
+                if (R2WU == null)
+                { this.btnOK.IsEnabled = false; }
+                else { this.btnOK.IsEnabled = true; }
             }
+            //txtStatus.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Green);
+            //R2WU = FXL.Range(txtWorkingRange.Text);
+            //HashSet<string> uniqueCells = new HashSet<string>();
+            //foreach (Excel.Range area in R2WU.Areas)
+            //{
+            //    foreach (Excel.Range cell in area.Cells)
+            //    {
+            //        uniqueCells.Add(cell.Address[false, false]);
+            //    }
+            //}
+            //int uniqueCount = uniqueCells.Count;
+            //txtStatus.Text = "Range to work with contains:\n" + "- Total Areas: " + R2WU.Areas.Count + "\n- Total Unique Cells: " + uniqueCount + "\n- Total Visible Cells: " + R2WU.SpecialCells(Excel.XlCellType.xlCellTypeVisible).Count;
+            //Excel.Range R2WU2 = null;
+            //foreach (Excel.Range area in R2WU.Areas)
+            //{
+            //    if (R2WU2 == null)
+            //        R2WU2 = area;
+            //    else
+            //        R2WU2 = app.Union(R2WU2, area);
+            //}
+            //txtStatus.Text = "Range to work with contains:\n- Total Areas: " + R2WU.Areas.Count + "\n- Total Cells: " + R2WU2.Cells.Count + "\n- Total Visible Cells: " + R2WU2.SpecialCells(Excel.XlCellType.xlCellTypeVisible).Count;
+            //if (R2WU == null) { this.btnOK.IsEnabled = false; } else { this.btnOK.IsEnabled = true; }
             catch
             {
                 this.btnOK.IsEnabled = false;

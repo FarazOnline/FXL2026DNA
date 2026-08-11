@@ -15,7 +15,7 @@
 						label="F2V"
 						screentip="Formulas ▶ Values"
 						supertip="Converting the Formulas to Visible Cells' Values considering Original or after applying any formula, easily.&#13;&#10;&#13;&#10;(Avoid selecting additional cells)"
-						onAction="fxlWpfPVVC"
+						onAction="fxlWpfF2V"
 						/>
 					<button
 						id="btnCW"
