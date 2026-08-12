@@ -35,7 +35,34 @@ namespace FXLUIs
 
         public void fxlWpfF2V(IRibbonControl control)
         {
-            fxlWinManager.Show();
+            ShowRangeSelector();
+        }
+
+        // In your ribbon button click handler
+        private void ShowRangeSelector()
+        {
+            try
+            {
+                // Show the dialog
+                var result = fxlWinManager.ShowDialog();
+
+                if (result != null && result.SelectedRange != null)
+                {
+                    // Use the selected range
+                    FXL.Range selectedRange = result.SelectedRange;
+                    // Do something with the range...
+                    System.Diagnostics.Debug.WriteLine($"Selected range: {selectedRange.Address}");
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine("User cancelled or no range selected");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error: {ex.Message}");
+                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         public void fxlWpfCWiz(IRibbonControl control)
