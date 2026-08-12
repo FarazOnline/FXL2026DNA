@@ -42,6 +42,14 @@
             Margin="10,2,0,0"
             Foreground="Green"
             />
+        <TextBlock
+            x:Name="txtStatus"
+            Text=""
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="10,50,100,0"
+            Foreground="Green"
+            />
         <TextBox
             x:Name="txtR2WU"
             Width="364"
@@ -51,6 +59,8 @@
             VerticalAlignment="Top"
             Margin="10,20"
             Foreground="Green"
+            Focusable="True"
+            GotKeyboardFocus="R2WUFocus"
             MouseDoubleClick="RngSlxn"
             TextChanged="R2WUChanged"
             />
@@ -67,7 +77,51 @@
             Foreground="#FF00972A"
             Click="RngSlxn"
             />
-        <Button x:Name="btnOK" Content="OK" Width="100" Height="25" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,80,10,0" BorderBrush="LimeGreen" Background="#FFD9FFD3" Foreground="#FF00972A" IsDefault="True" IsEnabled="False"/>
-        <Button x:Name="btnCancel" Content="Cancel" Width="100" Height="25" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,110,10,0" BorderBrush="LimeGreen" Background="#FFD9FFD3" Foreground="#FF00972A" IsCancel="True" Click="btnCancelOperation"/>
+        <Button
+            x:Name="btnOK"
+            Content="OK"
+            Width="100"
+            Height="25"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="0,80,10,0"
+            BorderBrush="LimeGreen"
+            Background="#FFD9FFD3"
+            Foreground="#FF00972A"
+            IsDefault="True"
+            IsEnabled="False"
+            Click="btnOKOperation"
+            />
+        <Button
+            x:Name="btnCancel"
+            Content="Cancel"
+            Width="100"
+            Height="25"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="0,110,10,0"
+            BorderBrush="LimeGreen"
+            Background="#FFD9FFD3"
+            Foreground="#FF00972A"
+            IsCancel="True"
+            Click="btnCancelOperation"
+            />
+        <CheckBox
+            x:Name="chkOption"
+            Content="Work on Visible only"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Bottom"
+            Margin="10,0,0,10"
+            Foreground="Green"
+            IsChecked="True"
+            />
+        <TextBlock
+            x:Name="lblFAQ"
+            Text="Designed by Faraz Ahmed Qureshi"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Margin="0,0,10,10"
+            Foreground="Green"
+            />
     </Grid>
 </Window>

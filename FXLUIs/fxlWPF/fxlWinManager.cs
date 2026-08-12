@@ -13,11 +13,9 @@ namespace FXLUIs.fxlWPF
 
         public static void Show()
         {
-            // Already have the one and only instance.
-            if (_window != null)
+            if (_window != null) // Already have the one and only instance.
             {
-                // If the modal dialog is currently hidden because
-                // FXL InputBox is active, bring it back.
+                // If the modal dialog is currently hidden because FXL InputBox is active, bring it back.
                 if (!_window.IsVisible)
                 {
                     _window.Show();
@@ -29,13 +27,10 @@ namespace FXLUIs.fxlWPF
 
             // Create the one and only instance.
             _window = new fxlWpfF2V();
-
             _window.Closed += Window_Closed;
 
             // Make FXL the owner of the WPF window.
-            FXL.Application excel =
-                (FXL.Application)ExcelDnaUtil.Application;
-
+            FXL.Application excel = (FXL.Application)ExcelDnaUtil.Application;
             var helper = new WindowInteropHelper(_window)
             {
                 Owner = new IntPtr(excel.Hwnd)
@@ -72,10 +67,8 @@ namespace FXLUIs.fxlWPF
 
         public static fxlWpfF2V? Window => _window;
 
-        public static bool IsOpen =>
-            _window != null;
+        public static bool IsOpen => _window != null;
 
-        public static bool IsDialogRunning =>
-            _dialogRunning;
+        public static bool IsDialogRunning => _dialogRunning;
     }
 }

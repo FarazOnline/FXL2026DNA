@@ -4,6 +4,7 @@ using System.Windows.Input;
 using ExcelDna.Integration;
 using System.Windows.Controls;
 using FXL = Microsoft.Office.Interop.Excel;
+using System.Windows.Media;
 
 namespace FXLUIs.fxlWPF
 {
@@ -66,18 +67,39 @@ namespace FXLUIs.fxlWPF
             Close();
         }
 
+        private void btnOKOperation(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Test");
+        }
+
         private void R2WUChanged(object sender, TextChangedEventArgs e)
         {
             try
             {
-                if (XL.Range[txtR2WU.Text] is FXL.Range)
-                {
-                    R2WU = XL.Range[txtR2WU.Text];
-                    btnOK.IsEnabled = true;
-                }
-                else { btnOK.IsEnabled = false; }
+                //if (XL.Range[txtR2WU.Text] is FXL.Range)
+                //{
+                //    R2WU = XL.Range[txtR2WU.Text];
+                //    btnOK.IsEnabled = true;
+                //    txtStatus.Foreground = new SolidColorBrush(Colors.Green);
+                //    txtStatus.Text = "Selected range(s) contain(s):\n- "
+                //        + R2WU.Cells.Count + " cells, " + R2WU.Cells.SpecialCells(FXL.XlCellType.xlCellTypeFormulas).Count + " with formula(s).\n- " + R2WU.Cells.SpecialCells(FXL.XlCellType.xlCellTypeVisible).Count + " are visible, " + R2WU.Cells.SpecialCells(FXL.XlCellType.xlCellTypeVisible).SpecialCells(FXL.XlCellType.xlCellTypeFormulas).Count + " with formula(s).";
+                //}
+                //else
+                //{
+                //    btnOK.IsEnabled = false;
+                //}
             }
-            catch { btnOK.IsEnabled = false; }
+            catch
+            {
+                //btnOK.IsEnabled = false;
+                //txtStatus.Foreground = new SolidColorBrush(Colors.Red);
+                //txtStatus.Text = "Invalid range address.\nPlease enter a valid range.";
+            }
+        }
+
+        private void R2WUFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            txtR2WU.SelectAll();
         }
     }
 }
